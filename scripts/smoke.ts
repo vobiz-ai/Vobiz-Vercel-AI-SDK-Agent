@@ -8,7 +8,7 @@ import { generateText, isStepCount } from "ai";
 import { ConfigError, mcpConfigFromEnv, modelConfigFromEnv, redactMcpUrl } from "../lib/config";
 import { getModel } from "../lib/model";
 import { SYSTEM_PROMPT } from "../lib/prompt";
-import { createVobizMCPClient } from "../lib/vobiz-mcp";
+import { createVobizMCPClient, readOnlyTools } from "../lib/vobiz-mcp";
 
 for (const file of [".env.local", ".env"]) {
   try {
@@ -35,7 +35,7 @@ async function main() {
   try {
     const tools = await mcp.tools();
     const names = Object.keys(tools);
-    console.log(`Tools offered: ${names.length}`);
+    console.log(`Tools offered: ${names.length} (phone agent uses ${Object.keys(await readOnlyTools(mcp)).length} read-only)`);
     if (!names.includes("get_account_balance")) throw new Error("get_account_balance is not offered");
 
     const balance = await mcp.callTool({ name: "get_account_balance", arguments: {} });

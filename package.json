@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "call": "tsx scripts/call.ts"
   },
   "dependencies": {
     "@ai-sdk/mcp": "2.0.116",
@@ -28,6 +29,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.2",
+    "fast-xml-parser": "5.12.1",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

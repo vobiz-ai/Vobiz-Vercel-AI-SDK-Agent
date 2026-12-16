@@ -27,6 +27,11 @@ describe("modelConfigFromEnv", () => {
     expect(modelConfigFromEnv({ AI_MODEL: "openai/gpt-5.4-mini", VERCEL: "1" }).provider).toBe("gateway");
   });
 
+  it("offers a scripted model for local testing only", () => {
+    expect(modelConfigFromEnv({ AI_MODEL: "scripted" }).provider).toBe("scripted");
+    expect(() => modelConfigFromEnv({ AI_MODEL: "scripted", NODE_ENV: "production" })).toThrow(/local/);
+  });
+
   it("explains a missing key", () => {
     expect(() => modelConfigFromEnv({})).toThrow(/OPENAI_API_KEY/);
     expect(() => modelConfigFromEnv({ AI_MODEL: "openai/gpt-5.4-mini" })).toThrow(/AI_GATEWAY_API_KEY/);

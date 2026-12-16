@@ -11,3 +11,9 @@ Read-only (work with the default settings):
 Need opt-in flags (real and billed, see README.md):
 
 - Call +91XXXXXXXXXX from my Vobiz number and say "Your order has shipped."
+
+On a phone call (the phone agent uses read-only tools only):
+
+- "What's my Vobiz balance?"
+- "How many phone numbers do I have?"
+- "Goodbye." (ends the call)
